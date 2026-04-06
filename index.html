@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Luyện Nói Tiếng Anh</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f172a; color: white; margin: 0; }
+        .card { text-align: center; background: #1e293b; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #334155; }
+        h1 { color: #38bdf8; margin-bottom: 10px; }
+        p { color: #94a3b8; margin-bottom: 30px; }
+        #vapi-btn { background: #38bdf8; color: #0f172a; border: none; padding: 15px 35px; font-size: 18px; font-weight: bold; border-radius: 50px; cursor: pointer; transition: 0.3s; box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+        #vapi-btn:hover { background: #7dd3fc; transform: scale(1.05); }
+        #status { margin-top: 20px; font-size: 14px; color: #10b981; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>English Coach</h1>
+    <p>Nhấn nút bên dưới để bắt đầu luyện nói với Clara</p>
+    <button id="vapi-btn">Bắt đầu gọi</button>
+    <div id="status">Đang kết nối...</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/gh/vapi-ai/html-script-tag@latest/dist/vapi-public.js"></script>
+
+<script>
+    const vapi = new Vapi('7f7e47c7-ca4b-44fb-86df-78ef90f9adda'); // Public Key từ OrgId của bạn
+
+    const btn = document.getElementById('vapi-btn');
+    const status = document.getElementById('status');
+    let isCalling = false;
+
+    btn.addEventListener('click', () => {
+        if (!isCalling) {
+            // Thay đổi "fc1df..." bằng Assistant ID đầy đủ trong ảnh của bạn
+            vapi.start('fc1dfc37-a5f9-4bc4-a074-198aaa4ba6ad'); 
+            btn.innerText = "Kết thúc cuộc gọi";
+            btn.style.background = "#ef4444";
+            status.style.display = "block";
+            isCalling = true;
+        } else {
+            vapi.stop();
+            btn.innerText = "Bắt đầu gọi";
+            btn.style.background = "#38bdf8";
+            status.style.display = "none";
+            isCalling = false;
+        }
+    });
+
+    vapi.on('call-start', () => console.log('Cuộc gọi đã bắt đầu'));
+    vapi.on('call-end', () => {
+        btn.innerText = "Bắt đầu gọi";
+        btn.style.background = "#38bdf8";
+        isCalling = false;
+    });
+</script>
+
+</body>
+</html>
